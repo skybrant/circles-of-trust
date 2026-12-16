@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "circles-of-trust",
+  "compatibility_date": "2026-12-01",
+  // static files only for now. Add "main" when there is a server side
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  // the prototype handles no real data, but keep logging off from the start
+  "observability": { "enabled": false }
+}

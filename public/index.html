@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Circles of trust</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+
+<div class="w bar"><span>Demo with made-up accounts</span><nav aria-label="Main"><a href="#check">Look someone up</a><a href="#circles">My circles</a></nav></div>
+<main>
+<section id="v-check" class="w"><h1>Who's in their circles?</h1>
+<form id="find"><span id="fb"></span><input id="qb" aria-label="Threads handle" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="@anyone"><button class="p">Look</button></form>
+<div class="try" id="try"></div>
+<div id="say" aria-live="polite"></div><div id="scene"></div>
+<div id="by"></div>
+<p class="end s">Circles set their own hearts, so don't go by those alone. What counts is whether you know someone here. It shows who knows them, not that they're safe to send money to.</p></section>
+
+<section id="v-circles" class="w" hidden><h1>My circles</h1><div class="tabs" id="tabs"></div>
+<div class="me"><div id="ring"></div><div class="side" id="side" aria-live="polite"></div></div></section>
+</main>
+
+<script src="/app.js"></script></body></html>
