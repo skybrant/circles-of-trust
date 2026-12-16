@@ -14,7 +14,8 @@ const fresh=()=>({q:'wren_demo',see:null,
   choir:{id:'CH5V8D',on:'Oct 2025',was:[],lost:[],b:'chat',n:'Choir',m:d('odette willow jasper nell'),hid:[]},
   work:{id:'WK9G4P',on:'Feb 2025',was:[],lost:[],b:'met',n:'Old coworkers',m:d('quinn tobin june'),hid:[]},
   truth:{id:'TT3N7Y',on:'Dec 2026',was:['Crypto Winners','Quick Cash Crew'],lost:[],b:'met',n:'Truth tellers',m:d('kindly open bright truthy source'),hid:[]},
-  safe:{id:'SH6L5K',on:'Dec 2026',was:[],lost:[],b:'met',n:'Safe helpers',m:d('helper daily open hands goodie'),hid:[]}},
+  safe:{id:'SH6L5K',on:'Dec 2026',was:[],lost:[],b:'met',n:'Safe helpers',m:d('helper daily open hands goodie'),hid:[]},
+  fans:{id:'CF4N8C',on:'Nov 2026',was:[],lost:[],b:'chat',n:'Clear skies crew',m:d('clearskies poppy felix dottie rafa'),hid:[]}},
  // circle, trusts circle, yes votes, voters, 1 while it has to be voted on again
  t:[['hike','clay',4,5,1],['book','work',4,5],['truth','safe',5,5],['safe','truth',5,5]],
  v:[{c:'hike',k:'keep',to:'clay',y:3,why:'@pearl_demo joined'},{c:'choir',k:'remove',h:'jasper_demo',y:1},{c:'hike',k:'join',h:'piper_demo',y:4},{c:'hike',k:'trust',to:'work',y:3}]});
@@ -92,8 +93,14 @@ function bloom(list,h){const n=list.length,wide=$('scene').clientWidth>=700,r=n>
  const x0=Math.min(...xs)-58,x1=Math.max(...xs)+58,y0=Math.min(...ys)-48,y1=Math.max(...ys)+74;
  return `<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" style="max-width:${x1-x0}px">${D}${F}</svg>`}
 const tries=[['wren_demo','3 circles'],['odette_demo','One is shaky'],['quinn_demo','Trusted by others'],['kindly_demo','All strangers'],['iris_demo','Wrongly voted out']];
+// an invented story that shows the pattern. None of these are real accounts
+const STORY=[['captain_demo','The mentor everyone loves','@captain_demo gives kind advice, and lots of people look up to him.','He has plenty of fans, but nobody here says they know him. That doesn\'t make him fake. It just means his popularity is all you have to go on.'],
+ ['clearskies_demo','The hero who exposes him','@clearskies_demo says people sent her private messages that make the captain look bad. She can\'t show them, but she\'s thanked for speaking up, and now everyone trusts her.','Her fans have texted and called her, but never seen her face. So the most they can honestly claim is a light bond, in a circle that\'s brand new. Being brave in public isn\'t the same as being known.'],
+ ['marigold_demo','The emergency','@marigold_demo raises money for her dog\'s surgery, then disappears. @clearskies_demo promises to find out what happened.','Nobody here knows her either. That was worth seeing before anyone sent money.'],
+ ['wren_demo','Someone people really know','@wren_demo never exposed anyone or went viral.','She\'s in three circles that are over a year old, with people who\'ve met her or talked on live video. You might even know one of them. This site can\'t tell you who runs an account, or whether two accounts are the same person. It can show you when nobody knows them.']];
+const story=()=>{const n=S.story,x=STORY[n];$('try').hidden=!!x;$('story').innerHTML=x?`<div class="card"><p class="s">Made-up story, ${n+1} of ${STORY.length}</p><h3>${x[1]}</h3><p>${x[2]}</p><p style="margin-top:8px"><strong>What a lookup shows:</strong> ${x[3]}</p><div class="row">${n+1<STORY.length?`<button class="p" data-story="${n+1}">Next</button>`:'<button class="p" data-story="0">Start over</button>'}${n?`<button data-story="${n-1}">Back</button>`:''}<button data-story="end">Close</button></div></div>`:'<button data-story="0">See how a scam plays out</button>'};
 const health=i=>open(i).length?`${esc(S.c[i].n)} is working out a concern about a member.`:low(i)?`${idle(i).length} of ${S.c[i].m.length} people in ${esc(S.c[i].n)} ${idle(i).length>1?"haven't":"hasn't"} been active lately.`:'';
-function look(){const h=S.q,c=S.see,list=c?[c]:ids().filter(i=>S.c[i].m.includes(h));$('fb').innerHTML=mini(h);
+function look(){story();const h=S.q,c=S.see,list=c?[c]:ids().filter(i=>S.c[i].m.includes(h));$('fb').innerHTML=mini(h);
  $('try').innerHTML=tries.map(([x,t])=>`<button data-t="${x}" aria-pressed="${!c&&x===h}">${mini(x)}${t}</button>`).join('');
  const note=list.map(health).filter(Boolean).join(' ');
  $('say').innerHTML=c?`<h2>${esc(S.c[c].n)}</h2><p>Know anyone here? Tap a face to see their circles.</p>${note?`<p>${note}</p>`:''}<button data-t="${esc(h)}">Back to ${at(h)}</button>`
@@ -138,7 +145,7 @@ function mine(){const my=Object.keys(S.c).filter(i=>S.c[i].m.includes(ME)),i=S.c
 
 const render=()=>{look();mine()},views=['check','circles'];
 const route=()=>{const t=views.includes(location.hash.slice(1))?location.hash.slice(1):'check';views.forEach(v=>$('v-'+v).hidden=v!==t);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()};
-const set=h=>{S.q=h;S.see=null;$('qb').value='@'+h;look()};
+const set=(h,n)=>{S.story=n;S.q=h;S.see=null;$('qb').value='@'+h;look()};
 // when who is in a circle changes, every circle that trusts it has to vote again
 const changed=(i,why)=>S.t.filter(t=>t[1]===i).forEach(t=>{t[4]=1;S.v=S.v.filter(v=>!(v.k==='keep'&&v.c===t[0]&&v.to===i));S.v.unshift({c:t[0],k:'keep',to:i,y:0,why})});
 const pass=k=>{const v=S.v.splice(k,1)[0],c=S.c[v.c];if(v.k==='join'){c.m.push(v.h);S.joined[v.c+v.h]=month();changed(v.c,`@${v.h} joined`)}else if(v.k==='remove'||v.k==='idle'){done(v.h,v.c,v.k==='remove'?'out':'left');c.m=c.m.filter(h=>h!==v.h);changed(v.c,`@${v.h} left`)}else if(v.k==='keep'){const t=S.t.find(t=>t[0]===v.c&&t[1]===v.to);if(t){t[2]=v.y;t[3]=c.m.length;t[4]=0}}else if(v.k==='gone'){(S.used??=[]).push(c.id);const lost=c.lost.length>=MARK,were=lost?[...new Set(c.lost.flat())]:[];if(lost)S.bad.push(c.id);
@@ -151,6 +158,7 @@ const ask=(k,x)=>{const key=k==='trust'||k==='drop'||k==='name'?'to':'h',i=S.cur
  S.v.unshift({c:i,k,[key]:x,y:1,mine:1,...(k==='drop'?{m:[...S.c[x].m]}:{})});if(k!=='remove')S.sel=null;if(k==='gone'&&need(S.v[0])<2)pass(0)};
 const tap=h=>{if(!$('v-check').hidden){set(h);return scrollTo({top:0,behavior:'smooth'})};S.err='';S.sel=S.sel===h?null:h;mine();if(h==='+')$('nh')?.focus()};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)return tap(g.dataset.p);const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.story){if(x.story==='end')set(S.q);else set(STORY[x.story][0],+x.story);$('story').querySelector('button').focus({preventScroll:true});return $('story').scrollIntoView({block:'nearest'})}
  if(x.t)return set(x.t);if(x.see){S.see=x.see;look();return $('say').scrollIntoView({block:'center'})}
  if(x.cir){S.cur=x.cir;S.sel=null;S.err=''}else if(x.sel){S.sel=x.sel;S.err='';if(x.sel==='new')S.gen=gen()}else if(x.gen)S.gen=gen()
  else if(x.ask)ask(x.ask,x.v);
